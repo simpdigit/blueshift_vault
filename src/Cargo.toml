@@ -1,0 +1,21 @@
+[package]
+name = "blueshift_vault"
+version = "0.1.0"
+edition = "2021"
+
+[lints.rust.unexpected_cfgs]
+level = "warn"
+check-cfg = [
+    'cfg(target_os, values("solana"))',
+]
+
+[lib]
+crate-type = ["cdylib"]
+path = "lib.rs"
+test = false
+
+[dependencies]
+pinocchio = "0.9.0"
+pinocchio-system = "0.3.0"
+pinocchio-pubkey = "0.3.0"
+pinocchio-log = "0.5"
